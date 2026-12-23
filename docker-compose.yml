@@ -1,0 +1,12 @@
+services:
+  dbt:                        # A nickname for this container (could be anything)
+    build: .                  # "Build the image using the Dockerfile in this folder"
+    container_name: dbt-dev   # Gives the running container a clean name instead of a random one
+    working_dir: /usr/app     # The folder your terminal lands in when you enter the container
+    volumes:
+      # Format is ALWAYS  <your-laptop-folder>:<folder-inside-container>
+      - .:/usr/app            # Mirrors your current project folder into /usr/app
+      - ./profiles:/root/.dbt # Saves dbt's profiles.yml inside your project folder
+      - /usr/app/.venv
+    stdin_open: true          # Keeps the container's input stream open (so it doesn't exit immediately)
+    tty: true                 # Gives the container a fake terminal screen so bash stays interactive
