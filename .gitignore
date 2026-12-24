@@ -11,3 +11,9 @@ wheels/
 
 # profiles
 profiles
+
+#data file
+data/
+*.duckdb
+logs/
+

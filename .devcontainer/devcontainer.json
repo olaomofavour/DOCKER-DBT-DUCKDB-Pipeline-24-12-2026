@@ -1,0 +1,26 @@
+{
+  "name": "dbt + DuckDB Dev Container",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "dbt",
+  "workspaceFolder": "/usr/app",
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "innoverio.vscode-dbt-power-user",
+        "ms-python.python",
+        "samuelcolvin.jinjahtml",
+        "redhat.vscode-yaml",
+        "mtxr.sqltools",
+        "Evidence.sqltools-duckdb-driver",
+        "chuckjonas.duckdb-sql-tools"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "files.associations": {
+          "*.sql": "jinja-sql"
+        }
+      }
+    }
+  }
+}

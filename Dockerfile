@@ -20,4 +20,8 @@ COPY pyproject.toml uv.lock ./
 # 5. Install everything defined in uv.lock (skip building the project itself)
 RUN uv sync --locked --no-install-project
 
+RUN python -c "import urllib.request, tarfile; urllib.request.urlretrieve('https://github.com/duckdb/duckdb/releases/latest/download/duckdb-cli-linux-amd64.tar.gz', '/tmp/duckdb.tar.gz'); tarfile.open('/tmp/duckdb.tar.gz').extractall('/usr/local/bin')" \
+    && chmod +x /usr/local/bin/duckdb \
+    && rm /tmp/duckdb.tar.gz
+
 CMD ["bash"]
