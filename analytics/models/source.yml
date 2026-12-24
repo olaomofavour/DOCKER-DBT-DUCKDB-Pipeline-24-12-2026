@@ -1,0 +1,9 @@
+version: 1
+
+sources:
+  - name: raw
+    tables:
+      - name: Job_Postings
+        description: one row per job posting scrape
+        meta:
+          external_location: '../data/raw/raw_job_postings_*.parquet'

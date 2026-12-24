@@ -1,6 +1,8 @@
+{{config (materialized='view')}}
+
 with source as (
 select * 
-from '../data/raw/raw_job_postings_*.parquet'
+from {{ source('raw', 'Job_Postings') }}
 where error is null),
 
 select 	job_id,
